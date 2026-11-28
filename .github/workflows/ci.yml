@@ -140,4 +140,4 @@ jobs:
         working-directory: ansible
         run: ansible-playbook site.yml -e "app_tag=${GITHUB_SHA}"
       - name: Check through Nginx
-        run: curl --fail --silent --show-error --max-time 10 --noproxy "${VM_HOST}" "http://${VM_HOST}/health"
+        run: curl --fail --silent --show-error --max-time 10 --noproxy "${VM_HOST}" "http://${VM_HOST}:81/health"
